@@ -1,0 +1,12 @@
+# build artifacts / large binaries — distributed via Releases, not git
+*.exe
+*.asar
+*.7z
+release_stage/
+build/stage/
+
+# local secrets & state — NEVER commit
+auth.json
+*.key
+.env
+service.json
