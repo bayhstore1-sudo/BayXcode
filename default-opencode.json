@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "gemini/gemini-2.5-flash",
+  "provider": {
+    "gemini": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Google Gemini (free key)",
+      "options": {
+        "baseURL": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "apiKey": "PASTE-YOUR-GEMINI-KEY-HERE"
+      },
+      "models": {
+        "gemini-2.5-flash": { "name": "Gemini 2.5 Flash" }
+      }
+    },
+    "openrouter": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OpenRouter (free models)",
+      "options": {
+        "baseURL": "https://openrouter.ai/api/v1",
+        "apiKey": "PASTE-YOUR-OPENROUTER-KEY-HERE"
+      },
+      "models": {
+        "nvidia/nemotron-3.5-lightning:free": { "name": "Nemotron 3.5 Lightning (free)" },
+        "google/gemma-4-31b-it:free": { "name": "Gemma 4 31B (free)" }
+      }
+    },
+    "groq": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Groq (free key)",
+      "options": {
+        "baseURL": "https://api.groq.com/openai/v1",
+        "apiKey": "PASTE-YOUR-GROQ-KEY-HERE"
+      },
+      "models": {
+        "llama-3.3-70b-versatile": { "name": "Llama 3.3 70B" }
+      }
+    }
+  }
+}

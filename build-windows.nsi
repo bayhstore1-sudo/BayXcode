@@ -28,6 +28,15 @@ Section "Install"
   SetOutPath "$INSTDIR"
   File /r "${STAGE}\*.*"
 
+  ; Seed a starter provider config so a fresh install can chat after pasting one free key.
+  ; Never overwrites an existing config.
+  CreateDirectory "$PROFILE\.config\opencode"
+  IfFileExists "$PROFILE\.config\opencode\opencode.json" bayxcode_cfg_done 0
+    SetOutPath "$PROFILE\.config\opencode"
+    File "/oname=opencode.json" "default-opencode.json"
+    SetOutPath "$INSTDIR"
+  bayxcode_cfg_done:
+
   WriteRegStr HKCU "Software\BayXcode" "InstallDir" "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall BayXcode.exe"
 
